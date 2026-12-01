@@ -1,5 +1,5 @@
 <?php
-// Author: Faisal Abdulaziz Alhajri 
+// Author: Faisal Abdulaziz Alhajri ID: 2250030073
 
 if (!function_exists('e')) {
     require_once __DIR__ . '/../../backend/includes/functions.php';
@@ -19,6 +19,7 @@ $sbGroups = [
         ['key' => 'manage-orders',   'label' => 'Manage Orders',   'href' => $sbAdmin . 'manage-orders.php',   'icon' => 'manage-orders'],
         ['key' => 'manage-customers', 'label' => 'Manage Customers', 'href' => $sbAdmin . 'manage-customers.php', 'icon' => 'customers'],
         ['key' => 'manage-reviews',  'label' => 'Manage Reviews',  'href' => $sbAdmin . 'manage-reviews.php',  'icon' => 'reviews'],
+        ['key' => 'coupons',         'label' => 'Coupons',         'href' => $sbAdmin . 'coupons.php',         'icon' => 'coupons'],
     ],
     'Catalog' => [
         ['key' => 'add-product',     'label' => 'Add Product',     'href' => $sbAdmin . 'add-product.php',     'icon' => 'add-product'],
@@ -97,4 +98,4 @@ $sbGroups = [
         <img src="<?= ICON_URL ?>sidebar.svg" alt="">
     </button>
 </div>
-<?php // Author: Faisal Abdulaziz Alhajri ?>
+<?php // Author: Faisal Abdulaziz Alhajri ID: 2250030073 ?>
