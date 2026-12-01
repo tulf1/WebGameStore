@@ -1,0 +1,51 @@
+# runs the whole store: docker compose up -d --build   (stop XAMPP and node first, they use the same ports)
+# store http://localhost/GamingStore/ (same address as XAMPP), phpMyAdmin http://localhost:8081
+# Name : NASSER TURKI WAHBU
+
+services:
+  web:
+    build: ./docker
+    ports:
+      - "80:80"       # store and admin, the same address as XAMPP
+      - "3000:3000"   # IGDB search for Add Product
+      - "3001:3001"   # partner API
+    volumes:
+      - ./:/var/www/html/GamingStore
+      - ./.env.docker:/var/www/html/GamingStore/.env:ro   # Docker settings instead of the XAMPP .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the AI chat reach Ollama on the PC
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.11
+    env_file: .env.docker   # MARIADB_* make the database and the GameStore user
+    environment:
+      TZ: Asia/Riyadh
+    command: ["--default-time-zone=+03:00"]
+    ports:
+      - "3307:3306"   # 3307 so it doesn't clash with XAMPP's MySQL
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./GamingStoreSchema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  db-data:

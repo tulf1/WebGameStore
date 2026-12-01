@@ -1,0 +1,46 @@
+/* the recepit pdf css in it own file because the dompdf lib does' support some of css */
+@page { margin: 14mm 15mm; }
+body { margin: 0; font-family: "DejaVu Sans", sans-serif; font-size: 10.5px; line-height: 1.45; color: #000; }
+p { margin: 0; }
+table { border-collapse: collapse; }
+.rx-head { width: 100%; border-bottom: 2px solid #000; }
+.rx-head td { padding: 0 0 12px; vertical-align: middle; }
+.rx-logo { height: 38px; }
+.rx-kicker { font-size: 9.5px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #444; }
+.rx-ref { font-size: 19px; font-weight: bold; letter-spacing: 0.4px; }
+.rx-label { display: block; margin: 0 0 3px; font-size: 8.5px; font-weight: bold; letter-spacing: 1.1px; text-transform: uppercase; color: #444; }
+.rx-strong { font-weight: bold; }
+.rx-facts { width: 100%; margin: 16px 0; border: 1px solid #000; table-layout: fixed; }
+.rx-facts td { padding: 9px 12px; font-weight: bold; vertical-align: top; border-left: 1px solid #000; }
+.rx-facts td.rx-first { border-left: 0; }
+.rx-status { padding: 1px 8px; font-size: 9.5px; font-weight: bold; border: 1px solid #000; border-radius: 8px; }
+.rx-parties { width: 100%; margin-bottom: 18px; table-layout: fixed; }
+.rx-parties td.rx-box { width: 48.8%; padding: 10px 12px; vertical-align: top; border: 1px solid #bbb; }
+.rx-parties td.rx-gap { width: 2.4%; }
+.rx-parties p + p { margin-top: 2px; }
+.rx-parties .rx-name { margin-bottom: 2px; font-size: 12px; font-weight: bold; }
+.rx-items { width: 100%; }
+.rx-items th { padding: 7px 8px; font-size: 8.5px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; text-align: left;
+               border-top: 2px solid #000; border-bottom: 2px solid #000; }
+.rx-items td { padding: 9px 8px; vertical-align: top; border-bottom: 1px solid #bbb; }
+.rx-items .rx-n { width: 22px; color: #444; }
+.rx-items .rx-r { text-align: right; white-space: nowrap; }
+.rx-items td.rx-amount { font-weight: bold; }
+.rx-items tr { page-break-inside: avoid; }
+.rx-meta { display: block; margin-top: 1px; font-size: 9.5px; color: #444; }
+.rx-bottom { width: 100%; margin-top: 14px; page-break-inside: avoid; }
+.rx-bottom td { vertical-align: top; }
+.rx-note { width: 290px; padding-top: 4px; font-size: 9.5px; color: #444; }
+.rx-note strong { color: #000; }
+.rx-totals { width: 250px; }
+.rx-totals td { padding: 3px 0; }
+.rx-totals .rx-dt { color: #444; }
+.rx-totals .rx-dd { text-align: right; font-weight: bold; white-space: nowrap; }
+.rx-totals tr.rx-grand td { padding: 9px 0 7px; vertical-align: middle; border-top: 2px solid #000; border-bottom: 4px double #000; }
+.rx-totals tr.rx-grand .rx-dt { font-weight: bold; color: #000; }
+.rx-totals tr.rx-grand .rx-dd { font-size: 16px; }
+.rx-totals tr.rx-space td { height: 6px; padding: 0; }
+.rx-riyal { width: 9px; height: 9px; }
+.rx-grand .rx-riyal { width: 12px; height: 12px; }
+.rx-foot { margin-top: 26px; padding-top: 12px; text-align: center; font-size: 9.5px; color: #444; border-top: 1px dashed #000; page-break-inside: avoid; }
+.rx-thanks { margin-bottom: 3px; font-size: 12.5px; font-weight: bold; color: #000; }

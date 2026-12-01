@@ -1,0 +1,2 @@
+# only programs on this laptop (the node api-service) can open these files, they also check a signed header
+Require local

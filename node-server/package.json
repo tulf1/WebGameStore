@@ -1,0 +1,11 @@
+{
+  "name": "gamingstore-node-server",
+  "private": true,
+  "description": "GamingStore node server: igdb-api (IGDB search for Add Product, 127.0.0.1:3000) and partner-api (gift codes with the partner store, port 3001)",
+  "scripts": {
+    "start": "node server.js",
+    "partner-tester": "node partner-api/partner-tester.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "obscenity": "0.4.4", "mysql2": "^3.11.0" }
+}

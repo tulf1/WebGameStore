@@ -1,0 +1,2 @@
+# block apache from serving the node code
+Require all denied

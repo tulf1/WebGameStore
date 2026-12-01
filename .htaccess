@@ -1,0 +1,43 @@
+#  Security settings for the whole GamingStore folder to hide .env and other files.
+<FilesMatch "^\.|\.(sql|log)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
+
+# the store's own "page not found" page for missing pages and for blocked files and folders (403 shows it too, with 404)
+ErrorDocument 404 /GamingStore/frontend/customer/404.php
+ErrorDocument 403 /GamingStore/frontend/customer/404.php
+
+# robots.txt, sitemap.xml and llms.txt for search engines and ai answers come from php, so they always list the current games
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^robots\.txt$ seo/robots.php [L]
+    RewriteRule ^sitemap\.xml$ seo/sitemap.php [L]
+    RewriteRule ^llms\.txt$ seo/llms.php [L]
+</IfModule>
+
+# security headers the browser doesn't guess file types,
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
+
+# gzip: text files are zipped on the way to the browser (about 4 times smaller)
+<IfModule mod_filter.c>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+    </IfModule>
+</IfModule>
+
+# browser cache css and js links end in ?v=<last edit> 30 days
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+</IfModule>

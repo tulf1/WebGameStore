@@ -1,0 +1,6 @@
+# the same line endings for everyone (windows and mac), .bat files keep windows ones
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jpg binary
+*.png binary
+*.svg text

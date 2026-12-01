@@ -1,0 +1,2 @@
+# block the web access and show 403 error
+Require all denied

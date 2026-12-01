@@ -1,0 +1,236 @@
+/* shared by every page */
+:root {
+  color-scheme: dark;   /* dark page: the browser keeps its colors and gives dark scrollbars and form controls */
+  /* status */
+  --green: #166534;  --green-bg: #dcfce7;
+  --blue: #1d4ed8;   --blue-bg: #dbeafe;
+  --amber: #92400e;  --amber-bg: #fef3c7;
+  --red: #b91c1c;    --red-bg: #fee2e2;
+
+  /* radii */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* price */
+.price { display: inline-flex; align-items: center; gap: 0.25em; white-space: nowrap; }
+.riyal-icon { width: 0.9em; height: 0.9em; flex-shrink: 0; max-width: none; }
+
+/* screen-reader text */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* vue hides the app until it mounts */
+[v-cloak] { display: none; }
+
+/* dropdowns */
+:root {
+  /* dropdown colours */
+  --dd-text: #ffffff;
+  --dd-label: #dbe4f0;
+  --dd-sub: #c3cfe2;
+  --dd-placeholder: #94a3b8;
+  --dd-accent: #7cc4ff;
+  --dd-error: #f87171;
+  --dd-input: #0a1731;
+  --dd-input-border: #5578b0;
+  --dd-pill-border: #3f6aa6;
+  --dd-menu: #0a1a36;
+  --dd-menu-hover: #16325f;
+  --dd-ico-chevron: url("/GamingStore/frontend/icons/icon/chevron-down.svg");
+  --dd-ico-check: url("/GamingStore/frontend/icons/icon/check.svg");
+}
+/* Dropdowns Tom Select library (CDN) */
+.ts-hidden-accessible {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important;
+  white-space: nowrap !important; border: 0 !important;
+}
+.gs-dd { position: relative; width: 100%; }
+.gs-dd-filter, .gs-dd-compact, .gs-dd-period { display: inline-block; width: auto; }
+.gs-dd .ts-control {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  width: 100%; min-height: 40px; padding: 8px 34px 8px 12px; font-size: 14px; line-height: 1.4;
+  color: var(--dd-text); background: var(--dd-input);
+  border: 1px solid var(--dd-input-border); border-radius: var(--radius-sm); cursor: pointer;
+}
+.gs-dd.single .ts-control::after {                      /* chevron-down.svg */
+  content: ""; position: absolute; top: 50%; right: 12px; width: 14px; height: 14px; margin-top: -7px;
+  background-color: var(--dd-label); transition: transform 0.15s ease;
+  -webkit-mask: var(--dd-ico-chevron) center / contain no-repeat;
+          mask: var(--dd-ico-chevron) center / contain no-repeat;
+}
+.gs-dd.dropdown-active .ts-control::after { transform: rotate(180deg); }
+.gs-dd.dropdown-active .ts-control { border-color: var(--dd-accent); }
+.gs-dd .ts-control:focus-visible,
+.gs-dd .ts-control:has(:focus-visible) { outline: 2px solid var(--dd-accent); outline-offset: 2px; }
+.gs-dd.is-invalid .ts-control { border-color: var(--dd-error); }
+.gs-dd.locked .ts-control, .gs-dd.disabled .ts-control { opacity: 0.6; cursor: not-allowed; }
+.gs-dd.single .ts-control > .item { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs-dd .ts-control > input {
+  flex: 1 1 60px; min-width: 0; margin: 0; padding: 0; font: inherit; color: inherit; cursor: inherit;
+  background: none; border: 0; outline: none; box-shadow: none;
+}
+.gs-dd .ts-control > input::placeholder { color: var(--dd-placeholder); opacity: 1; }
+.gs-dd .ts-control > input:focus-visible { outline: none; }        
+.gs-dd.single .ts-control > input { position: absolute; left: -10000px; opacity: 0; }
+.gs-dd.single:not(.has-items) .ts-control::before {      
+  content: attr(data-placeholder); color: var(--dd-placeholder);
+}
+
+/* multi-select genres */
+.gs-dd.multi .ts-control { padding: 6px 12px; cursor: text; }
+.gs-dd.multi .ts-control > .item {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px;
+  font-size: 12.5px; color: var(--dd-accent); background: var(--dd-menu-hover); border-radius: 999px; cursor: default;
+}
+.gs-dd.multi .ts-control > .item.active { outline: 1px solid var(--dd-accent); }
+.gs-dd .item .remove {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  font-size: 15px; line-height: 1; color: var(--dd-label); text-decoration: none; border-radius: 50%;
+}
+.gs-dd .item .remove:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+/* the list that opens */
+.ts-dropdown {
+  display: none; position: absolute; z-index: 70; top: 100%; left: 0; width: 100%; margin-top: 6px; padding: 6px;
+  background: var(--dd-menu); border: 1px solid var(--dd-input-border);
+  border-radius: var(--radius-sm); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+.gs-dd .ts-dropdown.opens-up { top: auto; bottom: 100%; margin: 0 0 6px; }   /* not enough room below */
+.ts-dropdown-content { max-height: 260px; overflow-y: auto; }
+.ts-dropdown .option, .ts-dropdown .no-results {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; font-size: 14px; color: var(--dd-label); border-radius: 6px; cursor: pointer;
+}
+.ts-dropdown .no-results { font-size: 13px; color: var(--dd-sub); cursor: default; }
+.ts-dropdown .option.active { color: #fff; background: var(--dd-menu-hover); }
+.ts-dropdown .option.selected { color: #fff; font-weight: 600; }
+.ts-dropdown .option.selected::after {                  /* check.svg */
+  content: ""; flex-shrink: 0; width: 16px; height: 16px; background-color: var(--dd-accent);
+  -webkit-mask: var(--dd-ico-check) center / contain no-repeat;
+          mask: var(--dd-ico-check) center / contain no-repeat;
+}
+.gs-dd-filter .ts-control {
+  min-height: 40px; padding: 0 34px 0 14px; font-size: 14.5px;
+  background: rgba(3, 17, 37, 0.55); border-color: var(--dd-pill-border);
+}
+.gs-dd-filter.is-filtered .ts-control { border-color: var(--dd-accent); background: #0d2a55; }
+.gs-dd-menu-filter { width: max-content; min-width: 100%; max-width: 280px; }
+.gs-dd .dd-prefix { margin-right: 4px; color: var(--dd-sub); }   /* "Platform:" part of a filter */
+
+/* moving background */
+.store-page::before,
+.admin-page:not(.is-embed)::before,
+.login-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: calc(100% + 150vh);
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  /* the soft blur and darker look are already in the image: a css filter here would redo the blur every frame and make scrolling lag */
+  background: url("/GamingStore/frontend/icons/logos/background-loop.jpg") left top / auto 100% repeat-x;
+  animation: gs-bg-drift 70s linear infinite;
+  will-change: transform;
+}
+/* the tile is 1.5x as wide as it is tall, so moving 150vh is one full tile and the loop has no jump */
+@keyframes gs-bg-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-150vh, 0, 0); }
+}
+
+/* cards rise in one after another, --i is the card's place in the batch */
+@keyframes gs-card-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+/* cover fades in once the image has loaded */
+@keyframes gs-img-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* moving shine while a cover is still loading */
+@keyframes gs-shimmer {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+/* the background stops while a popup is open, so the blur behind the popup isn't redrawn every frame */
+.store-page.popup-open::before,
+.admin-page.modal-open::before { animation-play-state: paused; }
+
+/* popups and modals: the dark layer fades in and the box rises in */
+@keyframes gs-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes gs-pop-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+/* dropdown lists and menus slide out of their button */
+@keyframes gs-drop-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gs-drop-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.popup-backdrop:not([hidden]),
+.modal-backdrop:not([hidden]) { animation: gs-fade-in 0.2s ease-out; }
+.popup-backdrop:not([hidden]) > .popup,
+.modal-backdrop:not([hidden]) > .modal { animation: gs-pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.ts-dropdown,
+.acc-menu:not([hidden]) { animation: gs-drop-in 0.18s ease-out; transform-origin: top; }
+.ts-dropdown.opens-up,
+.sb-menu:not([hidden]) { animation-name: gs-drop-up; transform-origin: bottom; }
+
+/* accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .store-page::before, .admin-page:not(.is-embed)::before, .login-page::before { animation: none; }
+  .is-reveal, .is-reveal * { animation: none !important; }
+  .popup-backdrop, .popup, .modal-backdrop, .modal, .ts-dropdown, .acc-menu, .sb-menu { animation: none !important; }
+}
+@media print {
+  .store-page::before, .admin-page::before, .login-page::before { display: none; }
+}
+
+/* small layout helpers that replace the tailwind cdn, in a layer so page css still wins */
+@layer utilities {
+  .relative { position: relative; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+  .items-start\! { align-items: flex-start !important; }
+  .justify-center { justify-content: center; }
+  .justify-end { justify-content: flex-end; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-x-5 { column-gap: 1.25rem; }
+  .gap-y-2 { row-gap: 0.5rem; }
+  .min-w-0 { min-width: 0; }
+  .whitespace-nowrap { white-space: nowrap; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 0.75rem; }
+  .mt-4 { margin-top: 1rem; }
+  .mt-auto { margin-top: auto; }
+  .mb-4 { margin-bottom: 1rem; }
+  .my-10 { margin-top: 2.5rem; margin-bottom: 2.5rem; }
+  .mt-0\! { margin-top: 0 !important; }
+  .mt-1\! { margin-top: 0.25rem !important; }
+  .mb-0\! { margin-bottom: 0 !important; }
+  .mx-0\! { margin-left: 0 !important; margin-right: 0 !important; }
+}
